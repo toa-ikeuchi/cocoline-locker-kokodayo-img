@@ -1,0 +1,54 @@
+from PIL import Image, ImageDraw
+from operator import add
+import consts
+
+
+# 作成するファイル名
+filename_output = [
+    'J-maru1',
+    'J-maru2',
+    'J-maru3',
+    'J-maru4',
+]
+
+
+w_box = 20
+h_box = 10
+
+
+# filename_i = filename_output[0]
+for filename_i in filename_output:
+
+    [alpha_i, maru_i] = filename_i.split('-')
+    # print('alpha_i: ', alpha_i)
+    # print('maru_i: ', maru_i)
+
+    # -- 地図画像
+    im = Image.open('./raw/3F.JPG')
+    draw = ImageDraw.Draw(im)
+    # 元画像の輝度を落とす（マーキングを目立たせるため）
+    # ToDo
+
+    # -- 指定座標を計算し、四角を描画する
+    # 各アルファベットの丸1
+    # alpha_i = "J"
+    center_maruichi = consts.center_maruichi[alpha_i]
+
+    # 各アルファベットの丸1~4
+    # maru_i = "maru2"
+    delta = consts.center_offset[alpha_i][maru_i]
+    center_marux = tuple(map(add, center_maruichi,
+                             delta))
+
+    ul = (center_marux[0] - w_box//2, center_marux[1] - h_box//2)
+    lr = (center_marux[0] + w_box//2, center_marux[1] + h_box//2)
+
+    # print('ul: ', ul)
+    # print('lr: ', lr)
+    draw.rectangle((ul[0], ul[1], lr[0], lr[1]), outline=(255, 0, 0), width=5)
+    # (左上のx座標, 左上のy座標, 右下のx座標, 右下のy座標)
+
+    im.save('./output/' +
+            alpha_i +
+            '_' + maru_i +
+            '.jpg', quality=95)
