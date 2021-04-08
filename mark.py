@@ -8,12 +8,11 @@ import consts
 
 # 作成するファイル名
 filename_output = [
-    'N-maru1',
-    'N-maru2',
-    'N-maru3',
-    'N-maru4',
-    'N-maru5',
-    'N-maru6',
+    'D-maru1',
+    'D-maru2',
+    'D-maru3',
+    'D-maru4',
+    'D-maru5',
 ]
 
 # df = pd.read_csv('../locker-kokodayo/functions/consts/locker_addressed.csv')
@@ -31,8 +30,8 @@ filename_output = [
 # print(df)
 # print("df['locker-address'].tolist(): ", df['locker-address'].tolist())
 
-w_box = 10
-h_box = 25
+w_box_portrait = 10
+h_box_portrait = 25
 
 
 # filename_i = filename_output[0]
@@ -59,8 +58,15 @@ for filename_i in filename_output:
     center_marux = tuple(map(add, center_maruichi,
                              delta))
 
-    ul = (center_marux[0] - w_box//2, center_marux[1] - h_box//2)
-    lr = (center_marux[0] + w_box//2, center_marux[1] + h_box//2)
+    if alpha_i + "-" + maru_i in consts.is_landscape:
+        height = w_box_portrait//2
+        width = h_box_portrait//2
+    else:
+        width = w_box_portrait//2
+        height = h_box_portrait//2
+
+    ul = (center_marux[0] - width, center_marux[1] - height)
+    lr = (center_marux[0] + width, center_marux[1] + height)
 
     # print('ul: ', ul)
     # print('lr: ', lr)

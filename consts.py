@@ -1,4 +1,8 @@
 center_maruichi = {
+    "A": (713, 205),
+    "B": (768, 233),
+    "C": (823, 233),
+    "D": (885, 211),
     "E": (878, 1379),
     "F": (823, 1379),
     "G": (768, 1379),
@@ -35,6 +39,29 @@ center_offset_J = {
 }
 
 center_offset = {
+    "A": {
+        "maru1": (0, 0),
+        "maru2": (-7, -21),
+        "maru3": (-7, -47),
+    },
+    "B": {
+        "maru1": (0, 0),
+        "maru2": (-7, -21),
+        "maru3": (-7, -47),
+        "maru4": (-7, -75),
+    },
+    "C": {
+        "maru1": (0, 0),
+        "maru2": (-7, -21),
+        "maru3": (-7, -47),
+    },
+    "D": {
+        "maru1": (0, 0),
+        "maru2": (-7, 21),
+        "maru3": (-14, 0),
+        "maru4": (-14, -27),
+        "maru5": (-14, -54),
+    },
     "E": center_offset_E,
     "F": center_offset_E,
     "G": center_offset_E,
@@ -50,3 +77,11 @@ center_offset = {
     "Q": center_offset_J,
     "R": center_offset_J,
 }
+
+# 横長の向きかどうか
+is_landscape = [
+    "A-maru1",
+    "B-maru1",
+    "C-maru1",
+    "D-maru2",
+]
