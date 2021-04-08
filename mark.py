@@ -8,10 +8,8 @@ import consts
 
 # 作成するファイル名
 filename_output = [
-    'R-maru1',
-    'R-maru2',
-    'R-maru3',
-    'R-maru4',
+    'H-maru1',
+    'H-maru2',
 ]
 
 # df = pd.read_csv('../locker-kokodayo/functions/consts/locker_addressed.csv')

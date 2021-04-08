@@ -1,4 +1,8 @@
 center_maruichi = {
+    "E": (878, 1379),
+    "F": (823, 1379),
+    "G": (768, 1379),
+    "H": (713, 1379),
     "J": (567, 1366),
     "K": (512, 1366),
     "L": (457, 1366),
@@ -9,6 +13,10 @@ center_maruichi = {
     "R": (81, 1383),
 }
 
+center_offset_E = {
+    "maru1": (0, 0),
+    "maru2": (-13, 0),
+}
 center_offset_J = {
     "maru1": (0, 0),
     "maru2": (0, 28),
@@ -17,6 +25,10 @@ center_offset_J = {
 }
 
 center_offset = {
+    "E": center_offset_E,
+    "F": center_offset_E,
+    "G": center_offset_E,
+    "H": center_offset_E,
     "J": center_offset_J,
     "K": center_offset_J,
     "L": center_offset_J,
