@@ -1,19 +1,36 @@
 from PIL import Image, ImageDraw
 from operator import add
+from csv import reader
+import pandas as pd
+
 import consts
 
 
 # 作成するファイル名
 filename_output = [
-    'J-maru1',
-    'J-maru2',
-    'J-maru3',
-    'J-maru4',
+    'R-maru1',
+    'R-maru2',
+    'R-maru3',
+    'R-maru4',
 ]
 
+# df = pd.read_csv('../locker-kokodayo/functions/consts/locker_addressed.csv')
+# locker_addresses = df['locker-address'].tolist()
 
-w_box = 20
-h_box = 10
+
+# def locker_address2filename(locker_address):
+#     elements = locker_address.split('-')
+#     return elements[0] + '-' + elements[1].replace('①', 'maru1').replace(
+#         '②', 'maru2').replace('③', 'maru3')
+
+
+# filename_output = map(locker_address2filename, locker_addresses)
+
+# print(df)
+# print("df['locker-address'].tolist(): ", df['locker-address'].tolist())
+
+w_box = 10
+h_box = 25
 
 
 # filename_i = filename_output[0]
@@ -24,7 +41,7 @@ for filename_i in filename_output:
     # print('maru_i: ', maru_i)
 
     # -- 地図画像
-    im = Image.open('./raw/3F.JPG')
+    im = Image.open('./raw/base.png')
     draw = ImageDraw.Draw(im)
     # 元画像の輝度を落とす（マーキングを目立たせるため）
     # ToDo
@@ -51,4 +68,4 @@ for filename_i in filename_output:
     im.save('./output/' +
             alpha_i +
             '_' + maru_i +
-            '.jpg', quality=95)
+            '.png', quality=95)
