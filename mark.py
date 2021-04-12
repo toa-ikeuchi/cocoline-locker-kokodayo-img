@@ -5,8 +5,15 @@ import pandas as pd
 
 import consts
 
+# ----
+# 赤四角形のサイズ
+w_box_portrait = 10
+h_box_portrait = 25
+# 「ココ」画像のサイズ
+h_desired = 50
 
-# 作成するファイル名
+
+# ----- 作成するファイル名
 # filename_output = [
 #     'D-maru1',
 #     'D-maru2',
@@ -28,33 +35,32 @@ def locker_address2filename(locker_address):
 
 filename_output = map(locker_address2filename, locker_addresses)
 
-# print(df)
-# print("df['locker-address'].tolist(): ", df['locker-address'].tolist())
 
-w_box_portrait = 10
-h_box_portrait = 25
-
-
-# filename_i = filename_output[0]
 for filename_i in filename_output:
-
     [alpha_i, maru_i] = filename_i.split('-')
-    # print('alpha_i: ', alpha_i)
-    # print('maru_i: ', maru_i)
 
     # -- 地図画像
-    im = Image.open('./raw/base.png')
-    draw = ImageDraw.Draw(im)
+    im_base = Image.open('./raw/base.png')
+    draw = ImageDraw.Draw(im_base)
+
+    # ---- 「ココ」画像のリサイズ
+    im_koko = Image.open('./raw/koko.png').convert('RGBA')
+    w = int(im_koko.size[0] / im_koko.size[1] * h_desired)
+    im_koko_resize = im_koko.resize(
+        size=(w, h_desired), resample=Image.LANCZOS)
+
+    # ---- 「ココ」画像の合成準備
+    # 背景と同サイズの透明な画像を生成
+    img_clear = Image.new("RGBA", im_base.size, (255, 255, 255, 0))
+
     # 元画像の輝度を落とす（マーキングを目立たせるため）
     # ToDo
 
-    # -- 指定座標を計算し、四角を描画する
+    # ---- 指定座標を計算し、四角を描画する
     # 各アルファベットの丸1
-    # alpha_i = "J"
     center_maruichi = consts.center_maruichi[alpha_i]
 
     # 各アルファベットの丸1~4
-    # maru_i = "maru2"
     delta = consts.center_offset[alpha_i][maru_i]
     center_marux = tuple(map(add, center_maruichi,
                              delta))
@@ -69,14 +75,17 @@ for filename_i in filename_output:
     ul = (center_marux[0] - width, center_marux[1] - height)
     lr = (center_marux[0] + width, center_marux[1] + height)
 
-    # print('ul: ', ul)
-    # print('lr: ', lr)
     draw.rectangle((ul[0], ul[1], lr[0], lr[1]), outline=(255, 0, 0), width=5)
     # (左上のx座標, 左上のy座標, 右下のx座標, 右下のy座標)
 
-    im.save('./output/' +
-            alpha_i +
-            '-' + maru_i +
-            '.png', quality=95)
+    # ---- 「ココ」画像を合成する
+    img_clear.paste(
+        im_koko_resize, (center_marux[0] + w_box_portrait*2, center_marux[1] - h_desired//2))
+    im_base = Image.alpha_composite(im_base, img_clear)
+
+    im_base.save('./output/' +
+                 alpha_i +
+                 '-' + maru_i +
+                 '.png', quality=95)
 
     print(alpha_i + '-' + maru_i + " done...")
