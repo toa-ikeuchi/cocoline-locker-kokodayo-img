@@ -7,25 +7,26 @@ import consts
 
 
 # 作成するファイル名
-filename_output = [
-    'D-maru1',
-    'D-maru2',
-    'D-maru3',
-    'D-maru4',
-    'D-maru5',
-]
+# filename_output = [
+#     'D-maru1',
+#     'D-maru2',
+#     'D-maru3',
+#     'D-maru4',
+#     'D-maru5',
+# ]
 
-# df = pd.read_csv('../locker-kokodayo/functions/consts/locker_addressed.csv')
-# locker_addresses = df['locker-address'].tolist()
-
-
-# def locker_address2filename(locker_address):
-#     elements = locker_address.split('-')
-#     return elements[0] + '-' + elements[1].replace('①', 'maru1').replace(
-#         '②', 'maru2').replace('③', 'maru3')
+df = pd.read_csv('../locker-kokodayo/functions/consts/locker_addresses.csv')
+locker_addresses = df['locker_address'].tolist()
 
 
-# filename_output = map(locker_address2filename, locker_addresses)
+def locker_address2filename(locker_address):
+    elements = locker_address.split('-')
+    return elements[0] + '-' + elements[1].replace('①', 'maru1').replace(
+        '②', 'maru2').replace('③', 'maru3').replace('④', 'maru4').replace(
+        '⑤', 'maru5').replace('⑥', 'maru6').replace('⑦', 'maru7')
+
+
+filename_output = map(locker_address2filename, locker_addresses)
 
 # print(df)
 # print("df['locker-address'].tolist(): ", df['locker-address'].tolist())
@@ -75,5 +76,7 @@ for filename_i in filename_output:
 
     im.save('./output/' +
             alpha_i +
-            '_' + maru_i +
+            '-' + maru_i +
             '.png', quality=95)
+
+    print(alpha_i + '-' + maru_i + " done...")
