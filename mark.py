@@ -22,7 +22,7 @@ h_desired = 50
 #     'D-maru5',
 # ]
 
-df = pd.read_csv("../cocoline/functions/consts/locker_addresses.csv")
+df = pd.read_csv("../cocoline2/functions/consts/locker_addresses.csv")
 locker_addresses = df["locker_address"].tolist()
 
 
