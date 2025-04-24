@@ -22,32 +22,40 @@ h_desired = 50
 #     'D-maru5',
 # ]
 
-df = pd.read_csv('../cocoline/functions/consts/locker_addresses.csv')
-locker_addresses = df['locker_address'].tolist()
+df = pd.read_csv("../cocoline/functions/consts/locker_addresses.csv")
+locker_addresses = df["locker_address"].tolist()
 
 
 def locker_address2filename(locker_address):
-    elements = locker_address.split('-')
-    return elements[0] + '-' + elements[1].replace('①', 'maru1').replace(
-        '②', 'maru2').replace('③', 'maru3').replace('④', 'maru4').replace(
-        '⑤', 'maru5').replace('⑥', 'maru6').replace('⑦', 'maru7')
+    elements = locker_address.split("-")
+    return (
+        elements[0]
+        + "-"
+        + elements[1]
+        .replace("①", "maru1")
+        .replace("②", "maru2")
+        .replace("③", "maru3")
+        .replace("④", "maru4")
+        .replace("⑤", "maru5")
+        .replace("⑥", "maru6")
+        .replace("⑦", "maru7")
+    )
 
 
 filename_output = map(locker_address2filename, locker_addresses)
 
 
 for filename_i in filename_output:
-    [alpha_i, maru_i] = filename_i.split('-')
+    [alpha_i, maru_i] = filename_i.split("-")
 
     # -- 地図画像
-    im_base = Image.open('./raw/base.png')
+    im_base = Image.open("./raw/base.png")
     draw = ImageDraw.Draw(im_base)
 
     # ---- 「ココ」画像のリサイズ
-    im_koko = Image.open('./raw/koko.png').convert('RGBA')
+    im_koko = Image.open("./raw/koko.png").convert("RGBA")
     w = int(im_koko.size[0] / im_koko.size[1] * h_desired)
-    im_koko_resize = im_koko.resize(
-        size=(w, h_desired), resample=Image.LANCZOS)
+    im_koko_resize = im_koko.resize(size=(w, h_desired), resample=Image.LANCZOS)
 
     # ---- 「ココ」画像の合成準備
     # 背景と同サイズの透明な画像を生成
@@ -62,15 +70,14 @@ for filename_i in filename_output:
 
     # 各アルファベットの丸1~4
     delta = consts.center_offset[alpha_i][maru_i]
-    center_marux = tuple(map(add, center_maruichi,
-                             delta))
+    center_marux = tuple(map(add, center_maruichi, delta))
 
     if alpha_i + "-" + maru_i in consts.is_landscape:
-        height = w_box_portrait//2
-        width = h_box_portrait//2
+        height = w_box_portrait // 2
+        width = h_box_portrait // 2
     else:
-        width = w_box_portrait//2
-        height = h_box_portrait//2
+        width = w_box_portrait // 2
+        height = h_box_portrait // 2
 
     ul = (center_marux[0] - width, center_marux[1] - height)
     lr = (center_marux[0] + width, center_marux[1] + height)
@@ -80,12 +87,11 @@ for filename_i in filename_output:
 
     # ---- 「ココ」画像を合成する
     img_clear.paste(
-        im_koko_resize, (center_marux[0] + w_box_portrait*2, center_marux[1] - h_desired//2))
+        im_koko_resize,
+        (center_marux[0] + w_box_portrait * 2, center_marux[1] - h_desired // 2),
+    )
     im_base = Image.alpha_composite(im_base, img_clear)
 
-    im_base.save('./output/' +
-                 alpha_i +
-                 '-' + maru_i +
-                 '.png', quality=95)
+    im_base.save("./output/" + alpha_i + "-" + maru_i + ".png", quality=95)
 
-    print(alpha_i + '-' + maru_i + " done...")
+    print(alpha_i + "-" + maru_i + " done...")
